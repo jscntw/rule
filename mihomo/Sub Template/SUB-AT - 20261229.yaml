@@ -1,0 +1,388 @@
+# ######## start #######   不要调整含有 & 的顺序。
+拉取节点: &p {type: http, interval: 86400, exclude-type: 'direct|reject|rematch|dns', health-check: { enable: true, url: https://captive.apple.com, interval: 600, lazy: true}, proxy: DIRECT }
+# 全局过滤节点
+排除节点: &pc { exclude-filter: '(?i)(东京-落地|凤凰城-落地|星岛-落地|春川-落地|群|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|地址|电报|频道|无法|说明|提示|访问|支持|教程|关注|更新|作者|加入|超时|收藏|优惠|福利|邀请|好友|失联|选择|剩余|公益|发布|DIZTNA|通路|登录|定时|渠道|牢记|永久|余额|阁下|本站|刷新|导航|建议|重置|以下|过滤|⚠️|@|t\.me\/\+|\bexpire\b|\bhttps?:\/\/|\.com|\btraffic\b)' }
+# 订阅提供者
+proxy-providers:
+  sub-1: { <<: *p, url: "", override: { additional-prefix: "[p1]" }, path: ./providers/proxy/sub-1.yaml }
+  sub-2: { <<: [*pc, *p], url: "", override: { additional-prefix: "[p2]" }, path: ./providers/proxy/sub-2.yaml }
+# 本地配置age-secret-key: '' # 此处填入机场订阅链接解密私钥，无需解密可留空
+# sub-3: { <<: *p, type: file, path: "./proxy_provider/jd.yaml", override: { additional-prefix: "[本地配置]" }, age-secret-key: '' }
+    
+# ICON
+Failover: &Failover "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/failover.png"
+AT: &AT "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/auto.png"
+All: &All "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/all.png"
+MT: &MT "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/select.png"
+AI: &R1 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/ai.png"
+亚马逊: &R2 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/amazon.png"
+APPLE: &R3 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/apple.png"
+巴哈: &R4 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/bahamute.png"
+迪士尼: &R5 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/disney.png"
+抖音: &R6 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/douyin.png"
+EMBY: &R7 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/emby.png"
+其它: &R8 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/final.png"
+GAME: &R9 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/game.png"
+GITHUB: &R10 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/github.png"
+YTB: &R11 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/youtube.png"
+GOOGLE: &R12 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/google.png"
+家: &R13 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/home_broadband.png"
+MAX: &R14 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/max.png"
+META: &R15 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/meta.png"
+微软: &R16 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/microsoft.png"
+奈飞: &R17 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/netflix.png"
+云: &R18 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/onedrive.png"
+PAYPAL: &R19 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/paypal.png"
+语音: &R20 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/social.png"
+测速: &R21 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/speedtest.png"
+TG: &R23 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/telegram.png"
+钱包: &R24 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/wallet.png"
+INS: &R25 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/pure/corner/adobe.png"
+美: &T1 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/flag/corner/usa.png"
+日: &T2 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/flag/corner/japan.png"
+春: &T3 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/flag/corner/eu.png"
+新: &T4 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/flag/corner/singapore.png"
+韩: &T5 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/flag/corner/south_korea.png"
+港: &T6 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/flag/corner/hongkong.png"
+台: &T7 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/flag/corner/taiwan.png"
+英: &T8 "https://raw.githubusercontent.com/jscntw/mofish-icon/refs/heads/main/mihomo/flag/corner/uk.png"
+# ######## end #######
+# 节点筛选接受
+HK1: &HK1 { filter: '(?i)(?=.*(港|HK|Hong))^((?!(台|日|韩|新|深|美)).)*$' }
+JP1: &JP1 { filter: '(?i)(?=.*(日|JP|🇯🇵|Japan))^((?!(港|台|韩|新|美)).)*$' }
+TW1: &TW1 { filter: '(?i)(?=.*(台|TW|Taiwan))^((?!(港|韩|新|美)).)*$' }
+SG1: &SG1 { filter: '(?i)(?=.*(新加坡|坡|狮城|SG|🇸🇬|Singapore))^((?!(港|台|日|韩|ZJ)).)*$' }
+US1: &US1 { filter: '(?i)(?=.*(美|US|🇺🇸|🇺🇲|美国|States|America))^((?!(港|台|日|韩|新)).)*$' }
+CC1: &CC1 { filter: '(?i)(?=.*(🇳🇱|NL|CC))^((?!(港|台|韩|新|美|日)).)*$' }
+KR1: &KR1 { filter: '(?i)(?=.*(韩|🇰🇷|KR|Korea))^((?!(台|日|港|新|美)).)*$' }
+凤凰城-落地: &fhc_ld { filter: '(?i)凤凰城-落地' }
+东京-落地: &dj_ld { filter: '(?i)东京-落地' }
+春川-落地: &cc_ld { filter: '(?i)春川-落地' }
+星岛-落地: &sg_ld { filter: '(?i)星岛-落地' } 
+排除落地: &pc-filter { exclude-filter: '(?i)(东京-落地|凤凰城-落地|星岛-落地|春川-落地)' }
+# --- 策略组 (Proxy Groups) --- hidden: true是隐藏组 false开启组
+MT测速: &select { type: select, timeout: 5000, max-failed-times: 3, empty-fallback: REJECT, url: 'https://captive.apple.com' }
+AT测速: &auto { type: url-test, interval: 600, timeout: 5000, max-failed-times: 3, empty-fallback: REJECT, url: 'https://captive.apple.com', lazy: true, tolerance: 30, include-all: false, exclude-type: 'direct', hidden: true }
+FB转移: &fb { type: fallback, interval: 600, timeout: 5000, max-failed-times: 3, empty-fallback: REJECT, url: 'https://captive.apple.com', lazy: true, include-all: false, exclude-type: 'direct', hidden: true }
+--直接: &direct { type: direct }
+
+机场AT: &SUB2-AT { <<: *auto, use: [sub-2] }
+机场MT: &SUB2-MT { <<: *select, use: [sub-2] }
+自建AT: &SUB1-AT { <<: *auto, use: [sub-1] }
+自建MT: &SUB1-MT { <<: *select, use: [sub-1] }
+自建FB: &SUB1-FB { <<: *fb, use: [sub-1] }
+# 
+# nikkiMT: &SUB-MT1 { type: select, timeout: 5000, max-failed-times: 3, empty-fallback: REJECT, url: 'https://captive.apple.com', use: [sub-1] }
+# nikkiAT: &SUB-AT1 { type: url-test, interval: 600, timeout: 5000, max-failed-times: 3, empty-fallback: REJECT, url: 'https://captive.apple.com', lazy: true, tolerance: 30, include-all: false, exclude-type: direct, hidden: true, use: [sub-1] }
+# nikkiFB: &SUB-FB1 { type: fallback, interval: 600, timeout: 5000, max-failed-times: 3, empty-fallback: REJECT, url: 'https://captive.apple.com', lazy: true, include-all: false, exclude-type: direct, hidden: true, use: [sub-1] }
+# ######## start ####### <<: *select
+应用代理: &HR {<<: *select, proxies: [🇺🇲 ss, 🇯🇵 ss, 🇳🇱 ss, 🇸🇬 ss, AT, AT-2, AT 🇺🇲, AT 🇯🇵, AT 🇳🇱, AT 🇸🇬, AT 🇰🇷, MT, MT-2, 直连 ] }
+美组: &S1 {<<: *select, proxies: [AT 🇺🇲, AT 🇯🇵, AT 🇳🇱, AT 🇸🇬, AT 🇰🇷, FB 🇺🇲, FB 🇯🇵, FB 🇳🇱, FB 🇸🇬, FB 🇰🇷, AT, AT-2, MT, MT-2 ] }
+日组: &S2 {<<: *select, proxies: [AT 🇯🇵, AT 🇺🇲, AT 🇳🇱, AT 🇸🇬, AT 🇰🇷, FB 🇯🇵, FB 🇺🇲, FB 🇳🇱, FB 🇸🇬, FB 🇰🇷, AT, AT-2, MT, MT-2 ] }
+春组: &S3 {<<: *select, proxies: [AT 🇳🇱, AT 🇸🇬, AT 🇺🇲, AT 🇯🇵, AT 🇰🇷, FB 🇳🇱, FB 🇺🇲, FB 🇯🇵, FB 🇸🇬, FB 🇰🇷, AT, AT-2, MT, MT-2 ] }
+新组: &S4 {<<: *select, proxies: [AT 🇸🇬, AT 🇺🇲, AT 🇯🇵, AT 🇳🇱, AT 🇰🇷, FB 🇸🇬, FB 🇺🇲, FB 🇯🇵, FB 🇳🇱, FB 🇰🇷, AT, AT-2, MT, MT-2 ] }
+# 节点配置，可添加自定义节点pc-filter
+proxies:
+  - { name: '🇨🇳 直连 | 双栈', <<: *direct }
+  - { name: '🇨🇳 直连 | IPv4优先', <<: *direct, ip-version: ipv4-prefer }
+  - { name: '🇨🇳 直连 | IPv6优先', <<: *direct, ip-version: ipv6-prefer }
+  - { name: '🇨🇳 直连 | 仅IPv4', <<: *direct, ip-version: ipv4 }
+  - { name: '🇨🇳 直连 | 仅IPv6', <<: *direct, ip-version: ipv6 }
+  - { name: ctcc, <<: *direct, interface-name: pppoe-wan_ct }
+  - { name: cmcc, <<: *direct, interface-name: eth1 }
+ 
+proxy-groups:
+  - { name: 🇺🇲 ss-中转切换, <<: *S1, icon: *MT }
+  - { name: 🇯🇵 ss-中转切换, <<: *S2, icon: *MT }
+  - { name: 🇳🇱 ss-中转切换, <<: *S3, icon: *MT }
+  - { name: 🇸🇬 ss-中转切换, <<: *S4, icon: *MT }
+  - { name: AT, <<: [ *pc-filter, *SUB1-AT ], icon: *AT }
+  - { name: AT-2, <<: *SUB2-AT, icon: *AT }
+  - { name: MT, <<: [ *pc-filter, *SUB1-MT ], icon: *MT }
+  - { name: MT-2, <<: *SUB2-MT, icon: *MT }
+  - { name: YT, <<: *HR, icon: *R11 }
+  - { name: OT, <<: *HR, icon: *R8 }
+  - { name: G, <<: *HR, icon: *R12 }
+  - { name: E_p, <<: *HR, icon: *R7 }
+  - { name: TG, <<: *HR, icon: *R23 }
+  - { name: E_d, <<: *HR, icon: *R7 }
+  - { name: HR, <<: *HR, icon: *R15 }
+  - { name: CF_IP, <<: *HR, icon: *R18 }
+  - { name: AI, <<: *HR, icon: *R1 }
+  - { name: Steam, <<: *HR, icon: *R9 }
+  - { name: TikTok, <<: *HR, icon: *R9 }
+  - { name: FB 🇺🇲, <<: [ *US1, *SUB1-FB ], icon: *Failover }
+  - { name: FB 🇯🇵, <<: [ *JP1, *SUB1-FB ], icon: *Failover }
+  - { name: FB 🇳🇱, <<: [ *CC1, *SUB1-FB ], icon: *Failover }
+  - { name: FB 🇸🇬, <<: [ *SG1, *SUB1-FB ], icon: *Failover }
+  - { name: FB 🇰🇷, <<: [ *KR1, *SUB1-FB ], icon: *Failover }
+  - { name: AT 🇺🇲, <<: [ *US1, *SUB1-AT ], icon: *AT }
+  - { name: AT 🇯🇵, <<: [ *JP1, *SUB1-AT ], icon: *AT }
+  - { name: AT 🇳🇱, <<: [ *CC1, *SUB1-AT ], icon: *AT }
+  - { name: AT 🇸🇬, <<: [ *SG1, *SUB1-AT ], icon: *AT }
+  - { name: AT 🇰🇷, <<: [ *KR1, *SUB1-AT ], icon: *AT }
+  
+  - { name: 🇺🇲 ss, <<: [ *fhc_ld, *SUB1-MT ], icon: *T1 }
+  - { name: 🇯🇵 ss, <<: [ *dj_ld, *SUB1-MT ], icon: *T2 }
+  - { name: 🇳🇱 ss, <<: [ *cc_ld, *SUB1-MT ], icon: *T3 }
+  - { name: 🇸🇬 ss, <<: [ *sg_ld, *SUB1-MT ], icon: *T4 }
+  
+  - { name: DNS, <<: *select, proxies: [AT, AT-2, MT, MT-2 ], icon: *R24 }
+  - { name: AD, <<: *select, proxies: [REJECT, DIRECT], icon: *R17 }
+  - { name: CM_CT, <<: *select, proxies: [CM, CT, DIRECT ], icon: *R13 }
+  - { name: CM, <<: *fb, proxies: [cmcc, ctcc ], icon: *R13 }
+  - { name: CT, <<: *fb, proxies: [ctcc, cmcc ], icon: *R13 }
+  - { name: 直连, <<: *select, proxies: [🇨🇳 直连 | 双栈, 🇨🇳 直连 | IPv4优先, 🇨🇳 直连 | IPv6优先, 🇨🇳 直连 | 仅IPv4, 🇨🇳 直连 | 仅IPv6, DIRECT], icon: *R13 }
+# ######## end #######
+
+# ######## start #######
+rules:
+  - RULE-SET,category-ads,AD
+  # DNS 解析优化
+  - RULE-SET,DnsProxy_domain,DNS
+  - RULE-SET,DnsProxy_ip,DNS,no-resolve
+  - RULE-SET,private,直连
+  - RULE-SET,private_ip,直连,no-resolve
+  - RULE-SET,jk_ip,AD,no-resolve
+  # - RULE-SET,AWAvenue-Ads,AD
+  # - RULE-SET,xmitv,AD
+  # 国内直连
+  - RULE-SET,geolocation-cn,直连
+  - RULE-SET,games_cn,直连 # 已包含 steam 下载域名
+  - RULE-SET,games_download_cn,直连
+  - RULE-SET,apple_cn,直连
+  # 防止 YouTube 等使用 QUIC 导致速度不佳, 禁用 443 端口 UDP 流量（不包括国内）
+  - AND,((RULE-SET,geolocation-!cn),(DST-PORT,443),(NETWORK,UDP)),REJECT
+  # - RULE-SET,anti-ad,REJECT
+  # 国际服务分流_domain
+  - RULE-SET,emby_p,E_p
+  - RULE-SET,emby_d,E_d
+  - RULE-SET,gw_phone,HR
+  - RULE-SET,googlefcm,G
+  - RULE-SET,youtube,YT
+  - RULE-SET,google-cn_domain,G
+  - RULE-SET,google,G
+  - RULE-SET,ai,AI
+  - DOMAIN,cdn.usefathom.com,AI
+  - DOMAIN-SUFFIX,intercom.io,AI
+  - DOMAIN-SUFFIX,intercomcdn.com,AI
+  - RULE-SET,github,HR
+  - RULE-SET,oracle,HR
+  - RULE-SET,paypal,HR
+  - RULE-SET,mozilla,HR
+  - RULE-SET,telegram,TG
+  - RULE-SET,apple,HR
+  - RULE-SET,steam,Steam
+  - RULE-SET,tiktok,TikTok
+  - RULE-SET,twitter,HR
+  - RULE-SET,meta,HR
+  - RULE-SET,line,HR
+  - RULE-SET,microsoft,HR
+  - RULE-SET,speedtest,HR
+  - RULE-SET,cloudflare,HR
+  - RULE-SET,cryptocurrency,HR
+  - RULE-SET,geolocation-!cn,HR
+  # IP 规则（直连）
+  - RULE-SET,cn_ip,直连
+  # 国际服务分流_ip
+  - RULE-SET,apple_ip,HR,no-resolve
+  - RULE-SET,google_ip,G,no-resolve
+  - RULE-SET,twitter_ip,HR,no-resolve
+  - RULE-SET,telegram_ip,TG,no-resolve
+  - RULE-SET,facebook_ip,HR,no-resolve
+  - RULE-SET,cloudflare_ip,CF_IP,no-resolve
+  - RULE-SET,microsoft_ip,HR,no-resolve
+  - RULE-SET,steam_ip,Steam,no-resolve
+  - RULE-SET,tiktok_ip,TikTok,no-resolve
+  - RULE-SET,cn_domain,直连
+  # --- PC 专属规则 ---
+  - AND,((RULE-SET,pc_ip_cm_ct),(RULE-SET,cn_domain)),CM_CT
+  - AND,((RULE-SET,pc_ip_cm_ct),(RULE-SET,cn_ip)),CM_CT
+  - MATCH,OT
+  - NETWORK,UDP,REJECT
+# ######## end #######
+# ######## start #######
+# 规则集
+ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
+domain: &domain {type: http, interval: 86400, behavior: domain, format: mrs}
+domain_text: &domain_text {type: http, interval: 86400, behavior: domain, format: text}
+domain_yaml: &domain_yaml {type: http, interval: 86400, behavior: domain, format: yaml}
+ip_yaml: &ip_yaml {type: http, interval: 86400, behavior: ipcidr, format: yaml}
+classical_yaml: &classical_yaml {type: http, interval: 86400, behavior: classical, format: yaml}
+# ######## start #######
+private: &private { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs' }
+private_ip: &private_ip { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs' }
+games_cn: &games_cn { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games@cn.mrs' }
+games_download_cn: &games_download_cn { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-game-platforms-download@cn.mrs' }
+geolocation-cn: &geolocation-cn { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-cn.mrs' }
+cn_ip: &cn_ip { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs' }
+cn_domain: &cn_domain { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs' }
+google-cn_domain: &google-cn_domain { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-cn.mrs' }
+googlefcm: &googlefcm { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/googlefcm.mrs' }
+youtube: &youtube { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs' }
+google: &google { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs' }
+google_ip: &google_ip { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/google.mrs' }
+ai: &ai { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs' }
+github: &github { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs' }
+microsoft: &microsoft { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs' }
+microsoft_ip: &microsoft_ip { url: 'https://raw.githubusercontent.com/jscntw/bett-rules/meta/geo/geoip/microsoft.mrs' }
+apple_cn: &apple_cn { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.mrs' }
+apple: &apple { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs' }
+apple_ip: &apple_ip { url: 'https://raw.githubusercontent.com/jscntw/bett-rules/meta/geo/geoip/apple.mrs' }
+telegram: &telegram { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs' }
+telegram_ip: &telegram_ip { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs' }
+steam: &steam { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs' }
+steam_ip: &steam_ip { url: 'https://raw.githubusercontent.com/jscntw/bett-rules/meta/geo/geoip/steam.mrs' }
+tiktok: &tiktok { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs' }
+tiktok_ip: &tiktok_ip { url: 'https://raw.githubusercontent.com/jscntw/bett-rules/meta/geo/geoip/tiktok.mrs' }
+twitter: &twitter { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs' }
+twitter_ip: &twitter_ip { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.mrs' }
+meta: &meta { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/meta.mrs' }
+facebook_ip: &facebook_ip { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/facebook.mrs' }
+line: &line { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/line.mrs' }
+cryptocurrency: &cryptocurrency { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.mrs' }
+paypal: &paypal { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/paypal.mrs' }
+
+geolocation-!cn: &geolocation_gw { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs' }
+category-ads: &category-ads { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads.mrs' }
+fakeip_filter: &fakeip_filter { url: 'https://raw.githubusercontent.com/jscntw/bett-rules/meta/geo/geosite/fakeip-filter.mrs' }
+AWAvenue-Ads: &AWAvenue-Ads { url: 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs' }
+mozilla: &mozilla { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/mozilla.mrs' }
+cloudflare: &cloudflare { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cloudflare.mrs' }
+oracle: &oracle { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/oracle.mrs' }
+speedtest: &speedtest { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ookla-speedtest.mrs' }
+cloudflare_ip: &cloudflare_ip { url: 'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.mrs' }
+DnsProxy_domain: &DnsProxy_domain { url: 'https://raw.githubusercontent.com/jscntw/rule/main/rule/DnsProxy_domain.yaml' }
+DnsProxy_ip: &DnsProxy_ip { url: 'https://raw.githubusercontent.com/jscntw/rule/main/rule/DnsProxy_ip.yaml' }
+gw_phone: &gw_phone { url: 'https://drive.google.com/uc?export=download&id=136wFlxHTSzjtnpqkIHBmlcWbT-Az3F0N' }
+emby_p: &emby_p { url: 'https://drive.google.com/uc?export=download&id=1MO3ThEWGDhDd1BSfPX_xS2iIBEWDd3B6' }
+emby_d: &emby_d { url: 'https://drive.google.com/uc?export=download&id=16j96HoFsloF35s9xyg7csP49ShOVushm' }
+jk_ip: &jk_ip { url: 'https://drive.google.com/uc?export=download&id=1rnBxGlcadjCnwjwzdy_DthGiuP7Heanb' }
+pc_ip_cm_ct: &pc_ip_cm_ct { url: 'https://drive.google.com/uc?export=download&id=10PN-htM3PBe581YpkBCMORq65-r-7dhi' }
+
+rule-providers:
+  private: { <<: [*domain, *private], path: './providers/rule/private.mrs', path-in-bundle: 'geo/geosite/private.mrs' }
+  private_ip: { <<: [*ip, *private_ip], path: './providers/rule/private_ip.mrs', path-in-bundle: 'geo/geoip/private.mrs' }
+  games_cn: { <<: [*domain, *games_cn], path: './providers/rule/category-games@cn.mrs', path-in-bundle: 'geo/geosite/category-games@cn.mrs' }
+  games_download_cn: { <<: [*domain, *games_download_cn], path: './providers/rule/category-game-platforms-download@cn.mrs', path-in-bundle: 'geo/geosite/category-game-platforms-download@cn.mrs' }
+  geolocation-cn: { <<: [*domain, *geolocation-cn], path: './providers/rule/geolocation-cn.mrs', path-in-bundle: 'geo/geosite/geolocation-cn.mrs' }
+  cn_ip: { <<: [*ip, *cn_ip], path: './providers/rule/cn_ip.mrs', path-in-bundle: 'geo/geoip/cn.mrs' }
+  cn_domain: { <<: [*domain, *cn_domain], path: './providers/rule/cn.mrs', path-in-bundle: 'geo/geosite/cn.mrs' }
+  google-cn_domain: { <<: [*domain, *google-cn_domain], path: './providers/rule/google-cn.mrs', path-in-bundle: 'geo/geosite/google-cn.mrs' }
+  googlefcm: { <<: [*domain, *googlefcm], path: './providers/rule/googlefcm.mrs', path-in-bundle: 'geo/geosite/googlefcm.mrs' }
+  youtube: { <<: [*domain, *youtube], path: './providers/rule/youtube.mrs', path-in-bundle: 'geo/geosite/youtube.mrs' }
+  google: { <<: [*domain, *google], path: './providers/rule/google.mrs', path-in-bundle: 'geo/geosite/google.mrs' }
+  google_ip: { <<: [*ip, *google_ip], path: './providers/rule/google_ip.mrs', path-in-bundle: 'geo/geoip/google.mrs' }
+  ai: { <<: [*domain, *ai], path: './providers/rule/ai.mrs', path-in-bundle: 'geo/geosite/category-ai-!cn.mrs' }
+  github: { <<: [*domain, *github], path: './providers/rule/github.mrs', path-in-bundle: 'geo/geosite/github.mrs' }
+  microsoft: { <<: [*domain, *microsoft], path: './providers/rule/microsoft.mrs', path-in-bundle: 'geo/geosite/microsoft.mrs' }
+  microsoft_ip: { <<: [*ip, *microsoft_ip], path: './providers/rule/microsoft_ip.mrs', path-in-bundle: 'geo/geoip/microsoft.mrs' }
+  apple_cn: { <<: [*domain, *apple_cn], path: './providers/rule/apple@cn.mrs', path-in-bundle: 'geo/geosite/apple@cn.mrs' }
+  apple: { <<: [*domain, *apple], path: './providers/rule/apple.mrs', path-in-bundle: 'geo/geosite/apple.mrs' }
+  apple_ip: { <<: [*ip, *apple_ip], path: './providers/rule/apple_ip.mrs', path-in-bundle: 'geo/geoip/apple.mrs' }
+  telegram: { <<: [*domain, *telegram], path: './providers/rule/telegram.mrs', path-in-bundle: 'geo/geosite/telegram.mrs' }
+  telegram_ip: { <<: [*ip, *telegram_ip], path: './providers/rule/telegram_ip.mrs', path-in-bundle: 'geo/geoip/telegram.mrs' }
+  steam: { <<: [*domain, *steam], path: './providers/rule/steam.mrs', path-in-bundle: 'geo/geosite/steam.mrs' }
+  steam_ip: { <<: [*ip, *steam_ip], path: './providers/rule/steam_ip.mrs', path-in-bundle: 'geo/geoip/steam.mrs' }
+  tiktok: { <<: [*domain, *tiktok], path: './providers/rule/tiktok.mrs', path-in-bundle: 'geo/geosite/tiktok.mrs' }
+  tiktok_ip: { <<: [*ip, *tiktok_ip], path: './providers/rule/tiktok_ip.mrs', path-in-bundle: 'geo/geoip/tiktok.mrs' }
+  twitter: { <<: [*domain, *twitter], path: './providers/rule/twitter.mrs', path-in-bundle: 'geo/geosite/twitter.mrs' }
+  twitter_ip: { <<: [*ip, *twitter_ip], path: './providers/rule/twitter_ip.mrs', path-in-bundle: 'geo/geoip/twitter.mrs' }
+  meta: { <<: [*domain, *meta], path: './providers/rule/meta.mrs', path-in-bundle: 'geo/geosite/meta.mrs' }
+  facebook_ip: { <<: [*ip, *facebook_ip], path: './providers/rule/facebook_ip.mrs', path-in-bundle: 'geo/geoip/facebook.mrs' }
+  line: { <<: [*domain, *line], path: './providers/rule/line.mrs', path-in-bundle: 'geo/geosite/line.mrs' }
+  cryptocurrency: { <<: [*domain, *cryptocurrency], path: './providers/rule/cryptocurrency.mrs', path-in-bundle: 'geo/geosite/category-cryptocurrency.mrs' }
+  paypal: { <<: [*domain, *paypal], path: './providers/rule/paypal.mrs', path-in-bundle: 'geo/geosite/paypal.mrs' }
+  geolocation-!cn: { <<: [*domain, *geolocation_gw], path: './providers/rule/geolocation-!cn.mrs', path-in-bundle: 'geo/geosite/geolocation-!cn.mrs' }
+
+  # --- 其他规则集 ---
+  category-ads: { <<: [*domain, *category-ads], path: './providers/rule/category-ads.mrs', path-in-bundle: 'geo/geosite/category-ads.mrs' }
+  fakeip_filter: { <<: [*domain, *fakeip_filter], path: './providers/rule/fakeip-filter.mrs', path-in-bundle: 'geo/geosite/fakeip-filter.mrs' }
+  AWAvenue-Ads: { <<: [*domain, *AWAvenue-Ads], path: './providers/rule/AWAvenue-Ads-Rule-Clash.mrs' }
+  mozilla: { <<: [*domain, *mozilla], path: './providers/rule/mozilla.mrs' }
+  cloudflare: { <<: [*domain, *cloudflare], path: './providers/rule/cloudflare.mrs' }
+  oracle: { <<: [*domain, *oracle], path: './providers/rule/oracle.mrs' }
+  speedtest: { <<: [*domain, *speedtest], path: './providers/rule/ookla-speedtest.mrs' }
+  cloudflare_ip: { <<: [*ip, *cloudflare_ip], path: './providers/rule/cloudflare_ip.mrs', path-in-bundle: 'geo/geoip/cloudflare.mrs' }
+  DnsProxy_domain: { <<: [*domain_yaml, *DnsProxy_domain], path: './providers/rule/DnsProxy_domain.yaml' }
+  DnsProxy_ip: { <<: [*ip_yaml, *DnsProxy_ip], path: './providers/rule/DnsProxy_ip.yaml' }
+  gw_phone: { <<: [*domain_yaml, *gw_phone], path: './providers/rule/gw_phone.yaml' }
+  emby_p: { <<: [*classical_yaml, *emby_p], path: './providers/rule/emby_p.yaml' }
+  emby_d: { <<: [*classical_yaml, *emby_d], path: './providers/rule/emby_d.yaml' }
+  jk_ip: { <<: [*classical_yaml, *jk_ip], path: './providers/rule/jk_ip.yaml' }
+  pc_ip_cm_ct: { <<: [*classical_yaml, *pc_ip_cm_ct], path: './providers/rule/pc_ip_cm_ct.yaml' }
+#  xmitv: { <<: *domain_yaml, url: "https://raw.githubusercontent.com/jscntw/rule/main/rule/xiaomitv.yaml"}   # 只在路由器上开启
+# ######## end #######
+# ######## start ####### 
+# --- 基础全局配置 ---
+mixed-port: 7890
+allow-lan: true
+ipv6: true
+mode: rule
+log-level: error
+bind-address: '*'
+unified-delay: true
+tcp-concurrent: true
+keep-alive-interval: 60
+find-process-mode: strict
+external-controller: '127.0.0.1:18181'
+external-ui: ui
+external-ui-url: 'https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip'
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+# 国内外 DNS 定义
+chinaDNS: &DNS1 ['223.5.5.5#DIRECT', '119.29.29.29#DIRECT']
+foreignDNS: &DNS4 ['8.8.8.8#DNS', '1.1.1.1#DNS', 'https://dns.google/dns-query#DNS', 'tls://[2001:4860:4860::8844]#DNS', 'tls://[2606:4700:4700::1001]#DNS']
+defaultDNS: &DNS2 ['119.29.29.29#DIRECT', 'tls://223.5.5.5#DIRECT', '[2402:4e00::]#DIRECT', '[2400:3200::1]#DIRECT', 'https://1.12.12.12/dns-query#DIRECT']
+proxyServerDNS: &DNS3 ['119.29.29.29#DIRECT', 'tls://223.5.5.5#DIRECT', 'https://doh.pub/dns-query#DIRECT']
+
+dns:
+  enable: true
+  ipv6: true
+  use-hosts: true
+  cache-algorithm: arc
+  use-system-hosts: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/15
+  fake-ip-range6: 2001:2::1/48
+  fake-ip-filter: ['rule-set:private', 'rule-set:fakeip_filter', 'rule-set:cn_domain', 'rule-set:googlefcm', '*.jscn.net']
+  default-nameserver: *DNS2
+  proxy-server-nameserver: *DNS3
+  nameserver: *DNS4
+  nameserver-policy:
+    '*': 'system'
+    'rule-set:private': 'system'
+    'rule-set:cn_domain': *DNS1
+    "rule-set:geolocation-!cn": ["https://dns.google/dns-query#DNS"]
+  direct-nameserver: *DNS1
+  direct-nameserver-follow-policy: true
+
+hosts:
+  'doh.pub': ['1.12.12.12', '120.53.53.53']
+  "dns.alidns.com": ["223.5.5.5", "223.6.6.6"]
+  'dns.google': ['8.8.8.8', '8.8.4.4']
+
+  # 解决谷歌商店无法下载的问题
+  'services.googleapis.cn': 'services.googleapis.com'
+
+ntp:
+  enable: true
+  write-to-system: false
+  server: 'ntp.aliyun.com'
+  port: 123
+  interval: 360
+
+tun:
+  enable: true
+  stack: mips
+  auto-route: true
+  strict-route: true
+  auto-redirect: true
+  auto-detect-interface: true
+  congestion-controller: 'bbr3'
+  dns-hijack: ['any:53', 'tcp://any:53']
+
+# ######## 锚点 end #######
